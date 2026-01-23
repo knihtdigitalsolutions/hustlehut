@@ -1,15 +1,11 @@
-import { motion } from 'framer-motion';
+// import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 const Hero = () => {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center px-6">
+    <section id="home" className="min-h-screen flex items-center text-gray-300 justify-center px-6">
       <div className="max-w-4xl text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
+        <div>
           <span className="px-4 py-1.5 rounded-full border border-amber-500/30 bg-gray-500/10 text-gray-400 text-sm font-medium">
             The Future of Hustling
           </span>
@@ -28,7 +24,7 @@ const Hero = () => {
               Join Learning Portal
             </button>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,63 +1,71 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import CourseCard from '../components/ui/CourseCard';
-import CourseFilter from '../components/ui/CourseFilter';
-import type { Course } from '../types/learning';
-
-const HUSTLE_COURSES: Course[] = [
-  {
-    id: "hh-s01",
-    title: "Financial Survival Framework",
-    description: "Learn to manage micro-budgets and build your first 3-month stability buffer.",
-    thumbnail: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?q=80&w=800",
-    instructor: "Admin",
-    level: "Survival",
-    price: 5000,
-    amberRating: 2,
-    impactScore: 5,
-    tags: ["Finance", "Stability"],
-    modules: [],
-    milestones: [{ id: "m1", label: "Build 3-month Buffer", achievementType: "Financial" }]
-  },
-  {
-    id: "hh-g02",
-    title: "High-Ticket Service Hustle",
-    description: "Master the art of selling your skills to global clients for sustainable growth.",
-    thumbnail: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?q=80&w=800",
-    instructor: "Admin",
-    level: "Growth",
-    price: 5000,
-    amberRating: 4,
-    impactScore: 4,
-    tags: ["Sales", "Growth"],
-    modules: [],
-    milestones: [{ id: "m2", label: "First High-Ticket Client", achievementType: "Skill" }]
-  }
-];
+import CourseCard from '../components/courseparts/CourseCard';
+import CourseFilter from '../components/courseparts/CourseFilter';
+import { HUSTLE_COURSES } from '../assets/constants';
+import { ShieldCheck, Users, Zap } from 'lucide-react';
+import { StatItem } from '../components/StatItem';
 
 const LearningPortal: React.FC = () => {
   return (
-    <div className="py-32 px-6 max-w-7xl mx-auto relative z-10">
-      <header className="mb-12">
-        <h1 className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-4">
-          LEARNING <span className="text-amber-500">PORTAL</span>
-        </h1>
-        <p className="text-neutral-500 max-w-2xl font-medium">
-          Premium hustle intelligence. All foundational courses are priced at a flat 
-          <span className="text-amber-500 font-bold"> 5,000</span> to ensure everyone has a seat at the table.
-        </p>
+    // Adjusted padding: pt-24 for mobile, py-32 for desktop to clear the fixed navbar
+    <div className="pt-28 pb-20 px-4 md:px-8 max-w-7xl mx-auto relative z-10">
+      
+      {/* Header Section */}
+      <header className="mb-10 md:mb-16">
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <h1 className="mt-20 text-4xl sm:text-5xl md:text-7xl font-black text-white tracking-tighter mb-4 leading-[0.9]">
+            LEARNING <br className="block md:hidden" />
+            <span className="text-amber-500">PORTAL</span>
+          </h1>
+          <p className="text-neutral-400 text-sm md:text-base max-w-xl font-medium leading-relaxed">
+            Premium hustle intelligence designed for stability. All foundational courses are 
+            priced at a flat <span className="text-amber-500 font-bold underline decoration-neutral-700 underline-offset-4">UGX 5,000</span>.
+          </p>
+        </motion.div>
+
+        {/* Responsive Quick Stats Bar */}
+        <div className="mt-8 grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6 border-y border-neutral-800/50 py-6">
+          <StatItem icon={<ShieldCheck size={18}/>} label="Verified" sub="Stability Paths" />
+          <StatItem icon={<Zap size={18}/>} label="5,000" sub="Flat Rate Cost" />
+          <div className="hidden md:block">
+            <StatItem icon={<Users size={18}/>} label="Community" sub="Active Hustlers" />
+          </div>
+        </div>
       </header>
 
-      <CourseFilter />
+      {/* Filter Section - Ensure this component has horizontal scroll on mobile */}
+      <div className="mb-10">
+        <CourseFilter />
+      </div>
 
+      {/* Main Grid: 1 col on mobile, 2 on tablet, 3 on desktop */}
       <motion.div 
         layout
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
       >
-        {HUSTLE_COURSES.map(course => (
-          <CourseCard key={course.id} course={course} />
+        {HUSTLE_COURSES.map((course, index) => (
+          <motion.div
+            key={course.id}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1 }}
+          >
+            <CourseCard course={course} />
+          </motion.div>
         ))}
       </motion.div>
+
+      {/* Empty State / Coming Soon Footer */}
+      <div className="mt-20 text-center py-12 border border-dashed border-neutral-800 rounded-3xl">
+        <p className="text-neutral-600 font-mono text-sm uppercase tracking-widest">
+          More curricula being validated for stability...
+        </p>
+      </div>
     </div>
   );
 };

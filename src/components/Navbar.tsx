@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag, BookOpen, Mail, Menu, X } from 'lucide-react';
-import { NavLink } from '../other/UiParts';
+import { NavLink } from './other/UiParts';
 import HustleHutLogo from '/hustle-hut-logo-white-bg.png'
 import { Link } from 'react-router-dom';
 
@@ -9,12 +9,12 @@ const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 w-full z-50 px-4 py-4 md:px-10">
+    <nav className="fixed top-0 w-full z-50 px-4 py-4 md:px-10 bg-gray-900/70 backdrop-blur-2xl">
       <div className="max-w-7xl mx-auto flex justify-between items-center backdrop-blur-xl bg-neutral-950/80 p-4 md:px-8 rounded-2xl border border-neutral-800 shadow-2xl">
         
         {/* Logo Section - Automatically Adjustable */}
         <div className="relative flex items-center gap-2 group cursor-pointer">
-            <Link to='/' className="bg-transparent z-10 p-1.5 rounded-lg group-hover:rotate-12 transition-transform">
+            <Link to='/home' className="bg-transparent z-10 p-1.5 rounded-lg group-hover:rotate-12 transition-transform">
                 <img src={HustleHutLogo} className="h-20 w-20 rounded-md" alt="Hustle Hut logo" />
             </Link>
             <div className="absolute inset-0 bg-gray-200/70 blur-xl group-hover:bg-amber-500/80 transition-all rounded-full" />
